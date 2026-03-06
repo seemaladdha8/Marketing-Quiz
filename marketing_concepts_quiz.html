@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Marketing Concepts Quiz</title>
+<style>
+body { font-family: Arial, sans-serif; margin: 40px; background:#f5f5f5; }
+.quiz-container { background:white; padding:25px; border-radius:8px; max-width:800px; margin:auto; }
+h1 { text-align:center; }
+.question { margin-top:20px; }
+button { margin-top:20px; padding:10px 20px; font-size:16px; cursor:pointer; }
+.result { font-size:20px; margin-top:20px; font-weight:bold; }
+</style>
+</head>
+<body>
+
+<div class="quiz-container">
+<h1>Marketing Concepts Quiz</h1>
+
+<form id="quizForm">
+
+<div class="question">
+<p>1. What does STP in marketing stand for?</p>
+<label><input type="radio" name="q1" value="a"> Strategy, Tactics, Planning</label><br>
+<label><input type="radio" name="q1" value="b"> Segmentation, Targeting, Positioning</label><br>
+<label><input type="radio" name="q1" value="c"> Sales, Trade, Promotion</label>
+</div>
+
+<div class="question">
+<p>2. The 4Ps of marketing include Product, Price, Place and:</p>
+<label><input type="radio" name="q2" value="a"> Promotion</label><br>
+<label><input type="radio" name="q2" value="b"> People</label><br>
+<label><input type="radio" name="q2" value="c"> Process</label>
+</div>
+
+<div class="question">
+<p>3. Which concept focuses on satisfying customer needs better than competitors?</p>
+<label><input type="radio" name="q3" value="a"> Production Concept</label><br>
+<label><input type="radio" name="q3" value="b"> Marketing Concept</label><br>
+<label><input type="radio" name="q3" value="c"> Product Concept</label>
+</div>
+
+<div class="question">
+<p>4. Market segmentation means:</p>
+<label><input type="radio" name="q4" value="a"> Dividing a market into smaller groups of buyers</label><br>
+<label><input type="radio" name="q4" value="b"> Selling products globally</label><br>
+<label><input type="radio" name="q4" value="c"> Increasing production capacity</label>
+</div>
+
+<div class="question">
+<p>5. Which element of the marketing mix deals with distribution channels?</p>
+<label><input type="radio" name="q5" value="a"> Place</label><br>
+<label><input type="radio" name="q5" value="b"> Promotion</label><br>
+<label><input type="radio" name="q5" value="c"> Product</label>
+</div>
+
+<div class="question">
+<p>6. The process of creating a distinct image in the minds of consumers is called:</p>
+<label><input type="radio" name="q6" value="a"> Branding</label><br>
+<label><input type="radio" name="q6" value="b"> Positioning</label><br>
+<label><input type="radio" name="q6" value="c"> Segmentation</label>
+</div>
+
+<div class="question">
+<p>7. Which marketing orientation focuses mainly on aggressive selling and promotion?</p>
+<label><input type="radio" name="q7" value="a"> Selling Concept</label><br>
+<label><input type="radio" name="q7" value="b"> Societal Marketing Concept</label><br>
+<label><input type="radio" name="q7" value="c"> Holistic Marketing Concept</label>
+</div>
+
+<div class="question">
+<p>8. Customer Lifetime Value (CLV) refers to:</p>
+<label><input type="radio" name="q8" value="a"> Cost of acquiring customers</label><br>
+<label><input type="radio" name="q8" value="b"> Total revenue expected from a customer over time</label><br>
+<label><input type="radio" name="q8" value="c"> Price of the product</label>
+</div>
+
+<div class="question">
+<p>9. Which analysis tool examines Strengths, Weaknesses, Opportunities and Threats?</p>
+<label><input type="radio" name="q9" value="a"> PESTLE</label><br>
+<label><input type="radio" name="q9" value="b"> SWOT</label><br>
+<label><input type="radio" name="q9" value="c"> BCG Matrix</label>
+</div>
+
+<div class="question">
+<p>10. In services marketing, the extended marketing mix includes People, Process and:</p>
+<label><input type="radio" name="q10" value="a"> Physical Evidence</label><br>
+<label><input type="radio" name="q10" value="b"> Packaging</label><br>
+<label><input type="radio" name="q10" value="c"> Performance</label>
+</div>
+
+<button type="button" onclick="calculateScore()">Submit Quiz</button>
+
+</form>
+
+<div class="result" id="result"></div>
+
+</div>
+
+<script>
+function calculateScore() {
+let score = 0;
+
+let answers = {
+q1:"b",
+q2:"a",
+q3:"b",
+q4:"a",
+q5:"a",
+q6:"b",
+q7:"a",
+q8:"b",
+q9:"b",
+q10:"a"
+};
+
+for (let q in answers) {
+let selected = document.querySelector('input[name="'+q+'"]:checked');
+if(selected && selected.value === answers[q]) {
+score++;
+}
+}
+
+document.getElementById("result").innerHTML = "Your Score: " + score + " / 10";
+}
+</script>
+
+</body>
+</html>
